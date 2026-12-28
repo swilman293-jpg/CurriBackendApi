@@ -34,6 +34,10 @@ Configura estas variables en Render (y en local). **Rota** la contraseña de la 
 | `Cloudinary__ApiSecret` | Para fotos | API secret de Cloudinary. |
 | `CORS_ALLOWED_ORIGINS` | No | Orígenes extra, separados por coma. |
 | `ASPNETCORE_ENVIRONMENT` | No | `Production` en Render. |
+| `AdminSeed__Email` | No | Email del administrador a crear o resetear al arrancar. |
+| `AdminSeed__Password` | No | Contraseña (mínimo 8 caracteres) para crear o resetear ese administrador. |
+
+`AdminSeed__Email` y `AdminSeed__Password` son opcionales. Si ambas están definidas, la API crea o actualiza esa cuenta de administrador al iniciar. **Quítalas** después de crear o resetear el administrador.
 
 Orígenes CORS permitidos por defecto:
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://curri-portfolio-5e512.web.app/sitemap.xml

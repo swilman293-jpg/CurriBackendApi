@@ -1,33 +1,40 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System;
+using Microsoft.OpenApi;
 using System.Text;
+using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configurar conexión a base de datos - Render inyectará la variable DefaultConnection
-// Si no existe, usamos un valor por defecto seguro para que la app inicie
 var connectionString = Environment.GetEnvironmentVariable("DefaultConnection")
     ?? builder.Configuration.GetConnectionString("DefaultConnection");
 
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Falta la cadena de conexión. Configura DefaultConnection o ConnectionStrings__DefaultConnection.");
+}
+
 builder.Services.AddDbContext<CurriBackendApi.Data.ApplicationDbContext>(options =>
 {
-    if (string.IsNullOrEmpty(connectionString))
-    {
-        // Valor por defecto para desarrollo local (contenedor Docker)
-        options.UseNpgsql("Server=localhost;Port=5435;Database=curriculum_db;User Id=postgres;Password=postgres;");
-    }
-    else
-    {
-        options.UseNpgsql(connectionString);
-    }
+    options.UseNpgsql(connectionString);
 });
 
-// Configurar JWT Authentication
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "CurriBackendApi_SuperSecretKey_2026_LongEnoughForHS256!";
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+{
+    throw new InvalidOperationException("Falta Jwt:Key. Configura la variable de entorno Jwt__Key.");
+}
+
+if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
+{
+    throw new InvalidOperationException("Jwt:Key debe tener al menos 32 caracteres.");
+}
+
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "CurriBackendApi";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "CurriBackendApiUsers";
 
@@ -43,7 +50,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            ClockSkew = TimeSpan.Zero
+            ClockSkew = TimeSpan.Zero,
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role
         };
     });
 
@@ -60,45 +68,94 @@ builder.Services.AddSingleton<CurriBackendApi.Services.ImagenService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
         Name = "Authorization",
-        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
-        Type = Microsoft.OpenApi.Models.SecuritySchemeType.ApiKey,
-        Scheme = "Bearer"
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT"
     });
-    c.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
-        {
-            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
-            {
-                Reference = new Microsoft.OpenApi.Models.OpenApiReference
-                {
-                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
     });
 });
 
-// Política CORS
-builder.Services.AddCors(options => {
-    options.AddPolicy("MiPoliticaCORS", policy => {
-        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("login", httpContext =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 8,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
+});
+
+var allowedOrigins = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+{
+    "https://curri-portfolio-5e512.web.app",
+    "https://curri-portfolio-5e512.firebaseapp.com",
+    "https://curribackendapi-1.onrender.com"
+};
+
+foreach (var origin in builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
+{
+    if (!string.IsNullOrWhiteSpace(origin))
+    {
+        allowedOrigins.Add(origin.Trim());
+    }
+}
+
+var extraOrigins = Environment.GetEnvironmentVariable("CORS_ALLOWED_ORIGINS");
+if (!string.IsNullOrWhiteSpace(extraOrigins))
+{
+    foreach (var origin in extraOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    {
+        allowedOrigins.Add(origin);
+    }
+}
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("MiPoliticaCORS", policy =>
+    {
+        policy.SetIsOriginAllowed(origin =>
+            {
+                if (allowedOrigins.Contains(origin))
+                {
+                    return true;
+                }
+
+                if (builder.Environment.IsDevelopment()
+                    && Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+                    && (uri.Host is "localhost" or "127.0.0.1"))
+                {
+                    return true;
+                }
+
+                return false;
+            })
+            .AllowAnyMethod()
+            .AllowAnyHeader();
     });
 });
 
 var app = builder.Build();
 
-// 2. Middlewares (El orden importa)
-// Confiar en los proxies (Render/Railway) para conservar HTTPS correcto
-app.UseForwardedHeaders(new ForwardedHeadersOptions
+var forwardedHeaders = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
-});
+};
+forwardedHeaders.KnownIPNetworks.Clear();
+forwardedHeaders.KnownProxies.Clear();
+app.UseForwardedHeaders(forwardedHeaders);
 
 if (app.Environment.IsDevelopment())
 {
@@ -110,36 +167,31 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
+
 app.UseCors("MiPoliticaCORS");
+app.UseRateLimiter();
 app.UseResponseCompression();
 app.UseOutputCache();
 
-// Archivos estáticos - servir ambos HTMLs directamente
-// Que la ruta raíz / sirva index.html automáticamente
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-// Authentication y Authorization
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-// 3. Verificación de BD - solo en desarrollo
 if (app.Environment.IsDevelopment())
 {
-    using (var scope = app.Services.CreateScope())
+    using var scope = app.Services.CreateScope();
+    try
     {
-        var services = scope.ServiceProvider;
-        try
-        {
-            var contexto = services.GetRequiredService<CurriBackendApi.Data.ApplicationDbContext>();
-            contexto.Database.EnsureCreated();
-            Console.WriteLine("¡Base de datos y tablas verificadas con éxito!");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error de base de datos: {ex.Message}");
-        }
+        var contexto = scope.ServiceProvider.GetRequiredService<CurriBackendApi.Data.ApplicationDbContext>();
+        contexto.Database.EnsureCreated();
+        Console.WriteLine("Base de datos y tablas verificadas.");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error de base de datos: {ex.Message}");
     }
 }
 

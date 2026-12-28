@@ -195,4 +195,6 @@ if (app.Environment.IsDevelopment())
     }
 }
 
+CurriBackendApi.Services.AdminSeedService.SeedIfConfigured(app);
+
 app.Run();

@@ -35,12 +35,27 @@
         cloudinary: '#3448C5', render: '#111827', swagger: '#85EA2D', postman: '#FF6C37', git: '#F05032', github: '#24292F'
     };
 
+    const CACHE_KEY = 'ws-portfolio-cache-v1';
+    const SNAPSHOT_URL = './data/portfolio-snapshot.json';
+    const LIVE_TIMEOUT_MS = 180000;
+    const SNAPSHOT_TIMEOUT_MS = 8000;
+    const ENDPOINT_KEYS = {
+        usu: '/api/Usu',
+        edu: '/api/Educacion',
+        exp: '/api/Experiencia',
+        hab: '/api/Habilidades',
+        pruebas: '/api/Prueba'
+    };
+
     let perfil = null;
     let proyectos = [];
     let lightboxItems = [];
     let lightboxIndex = 0;
     let modalImages = [];
     let modalImageIndex = 0;
+    let renderedSerialized = '';
+    let hasRenderedContent = false;
+    let liveApplied = false;
 
     function $(id) { return document.getElementById(id); }
 
@@ -533,44 +548,170 @@
         window.__perfilContacto = { email, phone };
     }
 
-    async function fetchJson(path) {
-        const resp = await fetch(apiUrl(path));
+    function asArray(value) {
+        return Array.isArray(value) ? value : null;
+    }
+
+    function normalizePortfolioData(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const source = raw.endpoints && typeof raw.endpoints === 'object' ? raw.endpoints : raw;
+        const usu = asArray(source[ENDPOINT_KEYS.usu] || source.usu);
+        const edu = asArray(source[ENDPOINT_KEYS.edu] || source.edu);
+        const exp = asArray(source[ENDPOINT_KEYS.exp] || source.exp);
+        const hab = asArray(source[ENDPOINT_KEYS.hab] || source.hab);
+        const pruebas = asArray(source[ENDPOINT_KEYS.pruebas] || source.pruebas);
+        if (!usu || !edu || !exp || !hab || !pruebas) return null;
+        return { usu, edu, exp, hab, pruebas };
+    }
+
+    function serializePortfolioData(data) {
+        return JSON.stringify({
+            usu: data.usu,
+            edu: data.edu,
+            exp: data.exp,
+            hab: data.hab,
+            pruebas: data.pruebas
+        });
+    }
+
+    function renderPortfolioData({ usu, edu, exp, hab, pruebas }) {
+        perfil = Array.isArray(usu) ? (usu[0] || {}) : {};
+        renderHero(perfil);
+        renderAbout(perfil, Array.isArray(edu) ? edu : []);
+        renderTimeline($('listaExperiencia'), Array.isArray(exp) ? exp : [], 'exp');
+        renderTimeline($('listaEducacion'), Array.isArray(edu) ? edu : [], 'edu');
+        renderTech(Array.isArray(hab) ? hab : []);
+        renderProjects(Array.isArray(pruebas) ? pruebas : []);
+        renderContact(perfil);
+        $('statProyectos').textContent = 'Backend & Full-Stack';
+        hidePreloader();
+        observeReveals();
+    }
+
+    function applyPortfolioData(data) {
+        const normalized = normalizePortfolioData(data);
+        if (!normalized) return false;
+        const serialized = serializePortfolioData(normalized);
+        if (hasRenderedContent && serialized === renderedSerialized) return false;
+        renderPortfolioData(normalized);
+        renderedSerialized = serialized;
+        hasRenderedContent = true;
+        return true;
+    }
+
+    function readPortfolioCache() {
+        try {
+            const raw = localStorage.getItem(CACHE_KEY);
+            if (!raw) return null;
+            return normalizePortfolioData(JSON.parse(raw));
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function writePortfolioCache(data) {
+        const normalized = normalizePortfolioData(data);
+        if (!normalized) return;
+        try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({
+                capturedAt: new Date().toISOString(),
+                source: 'live',
+                usu: normalized.usu,
+                edu: normalized.edu,
+                exp: normalized.exp,
+                hab: normalized.hab,
+                pruebas: normalized.pruebas
+            }));
+        } catch (err) {}
+    }
+
+    function renderPortfolioError() {
+        renderHero({});
+        renderAbout({}, []);
+        renderContact({});
+        ['listaExperiencia', 'listaEducacion', 'techGrid', 'projects'].forEach((id) => {
+            const node = $(id);
+            if (node) {
+                node.replaceChildren();
+                node.appendChild(el('p', { className: 'empty-note', text: 'No se pudo cargar esta sección.' }));
+            }
+        });
+        hidePreloader();
+        observeReveals();
+    }
+
+    function withTimeout(promise, ms, label) {
+        let timer = 0;
+        const timeout = new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(label + ' timeout')), ms);
+        });
+        return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+    }
+
+    async function fetchJson(path, signal) {
+        const resp = await fetch(apiUrl(path), signal ? { signal } : undefined);
         if (!resp.ok) throw new Error(path + ' ' + resp.status);
         return resp.json();
     }
 
-    async function loadAll() {
+    async function loadStaticSnapshot() {
+        const resp = await fetch(SNAPSHOT_URL);
+        if (!resp.ok) throw new Error('snapshot ' + resp.status);
+        const data = normalizePortfolioData(await resp.json());
+        if (!data) throw new Error('snapshot invalid');
+        return data;
+    }
+
+    async function loadLivePortfolio() {
+        const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), LIVE_TIMEOUT_MS) : 0;
         try {
+            const signal = controller ? controller.signal : undefined;
             const [usu, edu, exp, hab, pruebas] = await Promise.all([
-                fetchJson('/api/Usu'),
-                fetchJson('/api/Educacion'),
-                fetchJson('/api/Experiencia'),
-                fetchJson('/api/Habilidades'),
-                fetchJson('/api/Prueba')
+                fetchJson('/api/Usu', signal),
+                fetchJson('/api/Educacion', signal),
+                fetchJson('/api/Experiencia', signal),
+                fetchJson('/api/Habilidades', signal),
+                fetchJson('/api/Prueba', signal)
             ]);
-            perfil = Array.isArray(usu) ? (usu[0] || {}) : {};
-            renderHero(perfil);
-            renderAbout(perfil, Array.isArray(edu) ? edu : []);
-            renderTimeline($('listaExperiencia'), Array.isArray(exp) ? exp : [], 'exp');
-            renderTimeline($('listaEducacion'), Array.isArray(edu) ? edu : [], 'edu');
-            renderTech(Array.isArray(hab) ? hab : []);
-            renderProjects(Array.isArray(pruebas) ? pruebas : []);
-            renderContact(perfil);
-            const grouped = groupProjects(Array.isArray(pruebas) ? pruebas : []);
-            $('statProyectos').textContent = 'Backend & Full-Stack';
-        } catch (err) {
-            console.error(err);
-            renderHero({});
-            renderAbout({}, []);
-            renderContact({});
-            ['listaExperiencia', 'listaEducacion', 'techGrid', 'projects'].forEach((id) => {
-                const node = $(id);
-                if (node) {
-                    node.replaceChildren();
-                    node.appendChild(el('p', { className: 'empty-note', text: 'No se pudo cargar esta sección.' }));
-                }
-            });
+            const data = normalizePortfolioData({ usu, edu, exp, hab, pruebas });
+            if (!data) throw new Error('live payload invalid');
+            return data;
         } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+
+    async function loadAll() {
+        const cached = readPortfolioCache();
+        if (cached) applyPortfolioData(cached);
+
+        const snapshotTask = withTimeout(loadStaticSnapshot(), SNAPSHOT_TIMEOUT_MS, 'snapshot')
+            .then((snapshot) => {
+                if (!liveApplied && !cached) applyPortfolioData(snapshot);
+                return snapshot;
+            })
+            .catch((err) => {
+                console.error(err);
+                return null;
+            });
+
+        const liveTask = loadLivePortfolio()
+            .then((live) => {
+                liveApplied = true;
+                writePortfolioCache(live);
+                applyPortfolioData(live);
+                return live;
+            })
+            .catch((err) => {
+                console.error(err);
+                return null;
+            });
+
+        await snapshotTask;
+        if (!hasRenderedContent) await liveTask;
+        if (!hasRenderedContent) renderPortfolioError();
+        else {
             hidePreloader();
             observeReveals();
         }

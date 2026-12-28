@@ -1,361 +1,478 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wilman Jesús Sánchez Benavides · Portafolio</title>
-    <meta name="description" content="Portafolio de Wilman Jesús Sánchez Benavides, Ingeniero en Sistemas con experiencia en desarrollo web: Python, JavaScript, ASP.NET con C# y bases de datos.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://curri-portfolio-5e512.web.app/">
-    <meta property="og:title" content="Wilman Jesús Sánchez Benavides · Portafolio">
-    <meta property="og:description" content="Ingeniero en Sistemas · Desarrollo web con Python, JavaScript, ASP.NET (C#) y bases de datos.">
-    <meta property="og:image" content="https://curri-portfolio-5e512.web.app/Foto/foto.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wilman Jesús Sánchez Benavides · Portafolio">
-    <meta name="twitter:description" content="Ingeniero en Sistemas · Desarrollo web con Python, JavaScript, ASP.NET (C#) y bases de datos.">
-    <meta name="twitter:image" content="https://curri-portfolio-5e512.web.app/Foto/foto.jpg">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="preconnect" href="https://curribackendapi-1.onrender.com">
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="css/Style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilman Jesús Sánchez · Desarrollador de Software Backend .NET &amp; Full-Stack</title>
+  <meta name="description" content="Portafolio de Wilman Jesús Sánchez Benavides, desarrollador de software especializado en backend con ASP.NET Core 10, APIs REST y PostgreSQL." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href="https://curri-portfolio-5e512.web.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://curri-portfolio-5e512.web.app/" />
+  <meta property="og:title" content="Wilman Jesús Sánchez · Desarrollador Backend .NET &amp; Full-Stack" />
+  <meta property="og:description" content="Portafolio de Wilman Jesús Sánchez Benavides. Backend con ASP.NET Core 10, APIs REST y PostgreSQL." />
+  <meta property="og:image" content="https://curri-portfolio-5e512.web.app/Foto/foto.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://curribackendapi-1.onrender.com" />
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/Style.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("theme");
+        var t = q || localStorage.getItem("ws-theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Wilman Jesús Sánchez Benavides",
+    "jobTitle": "Desarrollador de Software Backend .NET y Full-Stack",
+    "url": "https://curri-portfolio-5e512.web.app/",
+    "image": "https://curri-portfolio-5e512.web.app/Foto/foto.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Guayaquil",
+      "addressCountry": "EC"
+    },
+    "sameAs": ["https://github.com/swilman293-jpg"]
+  }
+  </script>
 </head>
+<body>
+  <div id="preloader" role="status" aria-live="polite" aria-label="Cargando portafolio">
+    <div class="preloader-mark">WS</div>
+  </div>
+  <noscript><style>#preloader{display:none!important}</style></noscript>
 
-<body class="bg-light">
-    <!-- PRELOADER -->
-    <div id="preloader" role="status" aria-live="polite">
-        <div class="preloader-inner">
-            <div class="preloader-logo">
-                <span>WS</span>
-                <div class="preloader-anillo"></div>
-            </div>
-            <h2 class="preloader-nombre">Wilman Jesús Sánchez Benavides</h2>
-            <div class="preloader-barra">
-                <div class="preloader-barra-progreso" id="preloader-progreso"></div>
-            </div>
-            <div class="preloader-pct" id="preloader-pct">0&percnt;</div>
-            <div class="preloader-texto">Cargando Portafolio...</div>
-        </div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="logo">WS</span>
+        <span>WS<span class="dot">.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="#contacto" class="btn btn-primary nav-cv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span>Descargar CV</span>
+        </a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
-    <noscript><style>#preloader{display:none!important}</style></noscript>
+  </header>
 
-    <nav class="navbar navbar-dark navbar-expand-lg navbar-glass sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Wilman Sánchez</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMain">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#experiencia">Experiencia</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#educacion">Formación</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#tecnologias">Lenguajes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#pruebas">Pruebas</a></li>
-                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                        <button class="btn btn-admin btn-sm" onclick="abrirAdmin()">Admin</button>
-                    </li>
-                </ul>
-            </div>
+  <div class="nav-drawer-backdrop" id="navBackdrop" hidden></div>
+  <nav class="nav-drawer" id="navDrawer" aria-label="Menú móvil">
+    <button class="icon-btn nav-drawer-close" id="navClose" type="button" aria-label="Cerrar menú">✕</button>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#tecnologias">Tecnologías</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><span class="live"></span>Disponible para proyectos y oportunidades</span>
+          <p class="hero-hello">&gt; Hola, soy</p>
+          <h1 class="hero-name" id="heroName">Wilman Jesús <span class="accent">Sánchez</span></h1>
+          <p class="hero-role" id="heroRole">Desarrollador de Software <span>·</span> Backend .NET &amp; Full-Stack</p>
+          <p class="hero-bio" id="heroBio">Construyo APIs REST robustas y seguras con ASP.NET Core 10, PostgreSQL y despliegues en la nube. Me enfoco en código limpio, datos confiables y soluciones que funcionan de punta a punta.</p>
+          <div class="hero-ctas">
+            <a href="#proyectos" class="btn btn-primary">
+              Ver proyectos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contacto" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Contactar
+            </a>
+          </div>
+          <div class="socials" id="heroSocials" aria-label="Redes y contacto"></div>
+          <div class="stats">
+            <div class="stat"><div class="k">Especialidad</div><div class="v">.NET 10 &amp; APIs</div></div>
+            <div class="stat"><div class="k">Proyectos</div><div class="v" id="statProyectos">Backend &amp; Full-Stack</div></div>
+            <div class="stat"><div class="k">Ubicación</div><div class="v">Guayaquil, EC</div></div>
+          </div>
         </div>
-    </nav>
 
-    <header class="bg-dark text-white text-center py-5">
-        <div class="container py-5 reveal">
-            <div class="row justify-content-center">
-                <div class="col-12 text-center">
-                    <img src="Foto/foto.jpg" class="rounded-circle mb-3 shadow" width="512" height="683" alt="Foto de Wilman Sánchez">
-                    <h1 class="display-4 hero-nombre">Wilman Jesús Sánchez Benavides</h1>
-                    <a href="tel:0997806918" class="hero-telefono">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span>Celular: 0997806918</span>
-                    </a>
-                    <p class="lead">
-                        Ingeniero en Sistemas de 28 años de edad, con
-                        conocimientos en desarrollo web. Manejo de
-                        herramientas como Python, JavaScript, ASP.NET en
-                        Back-end con C# y bases de datos. Me caracterizo
-                        por ser una persona responsable, proactiva y
-                        enfocada en el aprendizaje continuo.
-                    </p>
-                    <div id="stats-hero" class="stats-hero mt-5"></div>
+        <div class="hero-visual">
+          <div class="photo-wrap">
+            <div class="photo-ring">
+              <img src="Foto/foto.jpg" alt="Foto de Wilman Jesús Sánchez Benavides" width="512" height="683" />
+            </div>
+            <span class="chip chip-1"><i></i>.NET 10</span>
+            <span class="chip chip-2"><i></i>PostgreSQL</span>
+            <span class="chip chip-3"><i></i>REST APIs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="sobre-mi">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Sobre mí</span>
+          <h2 class="section-title">Desarrollador enfocado en backend sólido y soluciones completas</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-card reveal" id="aboutCard">
+            <div class="skeleton skeleton-card"></div>
+          </div>
+          <div class="reveal">
+            <p class="services-title">// Qué hago</p>
+            <div class="services">
+              <article class="service">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01M10 6.5h4M10 17.5h4"/></svg></div>
+                <div>
+                  <h3>APIs &amp; Backend .NET</h3>
+                  <p>Diseño y desarrollo de APIs REST con ASP.NET Core 10, autenticación JWT, validaciones y documentación con Swagger / OpenAPI.</p>
                 </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Botón Admin integrado en la navbar -->
-
-    <div class="container my-5 reveal" id="perfil">
-        <div class="row">
-            <div class="col-md-8 offset-md-2">
-                <h3 class="border-bottom pb-2">Perfil</h3>
-                <div id="contenedor-perfil">
+              </article>
+              <article class="service">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+                <div>
+                  <h3>Bases de Datos &amp; Cloud</h3>
+                  <p>Modelado y consultas en PostgreSQL, transacciones seguras, y despliegues en Render, Firebase y Cloudinary con Docker.</p>
                 </div>
+              </article>
+              <article class="service">
+                <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/><path d="m9 13-2 2 2 2M15 13l2 2-2 2"/></svg></div>
+                <div>
+                  <h3>Aplicaciones Full-Stack</h3>
+                  <p>Aplicaciones web completas que conectan interfaces modernas con servicios backend, paneles de administración y gestión de contenido.</p>
+                </div>
+              </article>
             </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Trayectoria</span>
+          <h2 class="section-title">Experiencia y Formación</h2>
+          <p class="section-sub">Proyectos reales de backend y sistemas, junto con mi formación académica en Ingeniería en Sistemas.</p>
+        </div>
+        <div class="timeline-grid">
+          <div class="reveal">
+            <h3 class="tl-col-title"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>Experiencia</h3>
+            <div class="timeline" id="listaExperiencia"><div class="skeleton skeleton-card"></div></div>
+          </div>
+          <div class="reveal">
+            <h3 class="tl-col-title"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>Formación</h3>
+            <div class="timeline" id="listaEducacion"><div class="skeleton skeleton-card"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="tecnologias">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Stack técnico</span>
+          <h2 class="section-title">Tecnologías</h2>
+          <p class="section-sub">Herramientas y tecnologías que utilizo para diseñar, construir y desplegar software.</p>
+        </div>
+        <div class="tech-grid" id="techGrid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Portafolio</span>
+          <h2 class="section-title">Proyectos destacados</h2>
+          <p class="section-sub">Una selección de sistemas y APIs que he desarrollado, con capturas reales de su funcionamiento.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar proyectos">
+          <button class="filter active" type="button" data-filter="todos">Todos</button>
+          <button class="filter" type="button" data-filter="backend">Backend &amp; APIs</button>
+          <button class="filter" type="button" data-filter="fullstack">Full-Stack</button>
+          <button class="filter" type="button" data-filter="sistemas">Sistemas</button>
+        </div>
+        <div class="projects" id="projects">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contacto">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contacto</span>
+          <h2 class="section-title">¿Hablamos de tu próximo proyecto?</h2>
+          <p class="section-sub">Estoy disponible para oportunidades laborales y proyectos de desarrollo. Escríbeme y te responderé lo antes posible.</p>
+        </div>
+        <div class="contact-grid">
+          <form class="contact-form reveal" id="contactForm" novalidate>
+            <h3>Envíame un mensaje</h3>
+            <p class="hint">Completa el formulario o escríbeme directamente por WhatsApp.</p>
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="correo">Correo</label>
+              <input id="correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntame sobre tu proyecto u oportunidad..." required></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/></svg>
+                Enviar mensaje
+              </button>
+              <a class="btn btn-whatsapp" id="whatsappBtn" href="https://wa.me/593997806918" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+
+          <div class="contact-cards reveal" id="contactCards"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="brand"><span class="logo">WS</span><span>WS<span class="dot">.</span></span></a>
+        <nav class="footer-links" aria-label="Enlaces rápidos">
+          <a href="#inicio">Inicio</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#experiencia">Experiencia</a>
+          <a href="#tecnologias">Tecnologías</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="socials" id="footerSocials" style="margin-top:0"></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="anio">2026</span> Wilman Jesús Sánchez Benavides</span>
+        <span>Diseñado y desarrollado en Guayaquil, Ecuador</span>
+        <button class="admin-entry" type="button" id="adminEntry" title="Acceso interno" aria-label="Acceso interno">·</button>
+        <a href="#inicio" class="to-top">Volver arriba <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+      </div>
     </div>
-    <h3 class="text-center mb-4">Experiencia, Formación y Tecnologías</h3>
+  </footer>
 
-    <div class="row justify-content-center g-4 reveal">
-
-        <div class="col-md-4" id="experiencia">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h4 class="card-title text-center">Experiencia</h4>
-                    <div id="contenedor-experiencia"></div>
-                </div>
-            </div>
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-media">
+        <div class="frame">
+          <div class="frame-bar"><i></i><i></i><i></i><span id="modalUrl"></span></div>
+          <img id="modalImg" src="" alt="" />
         </div>
-
-        <div class="col-md-4" id="educacion">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h4 class="card-title text-center">Formación Académica</h4>
-                    <div id="lista-educacion"></div>
-                </div>
-            </div>
+      </div>
+      <div class="modal-gallery" id="modalGallery"></div>
+      <div class="modal-content">
+        <div>
+          <span class="modal-cat" id="modalCat"></span>
+          <h3 id="modalTitle"></h3>
+          <h5>Problema</h5>
+          <p id="modalProblem"></p>
+          <h5>Solución</h5>
+          <p id="modalSolution"></p>
+          <h5>Lo que desarrollé</h5>
+          <ul class="bullets" id="modalBullets"></ul>
         </div>
-
-        <div class="col-md-4" id="tecnologias">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h4 class="card-title text-center">Lenguajes Dominados</h4>
-                    <div id="lista-tecnologias"></div>
-                </div>
-            </div>
-        </div>
-
+        <aside class="modal-side">
+          <dl>
+            <div><dt>Mi rol</dt><dd id="modalRole"></dd></div>
+            <div><dt>Año</dt><dd id="modalYear">2026</dd></div>
+            <div><dt>Stack</dt><dd><div class="pills" id="modalStack"></div></dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" id="modalGithub" href="https://github.com/swilman293-jpg" target="_blank" rel="noopener">Ver en GitHub</a>
+            <button class="btn btn-outline btn-sm" type="button" id="modalLightbox">Ampliar captura</button>
+          </div>
+        </aside>
+      </div>
     </div>
+  </div>
 
-    <div class="container my-5 reveal" id="pruebas">
-        <h3 class="text-center mb-4">Pruebas realizadas</h3>
-        <div class="row justify-content-center g-4" id="contenedor-pruebas">
-        </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captura ampliada" aria-hidden="true">
+    <button class="lightbox-close" type="button" id="luzClose" aria-label="Cerrar">✕</button>
+    <button class="lightbox-nav lightbox-prev" type="button" id="luzPrev" aria-label="Anterior">‹</button>
+    <img id="luzImg" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" type="button" id="luzNext" aria-label="Siguiente">›</button>
+    <div class="lightbox-count" id="luzCount"></div>
+  </div>
+
+  <div class="admin-modal" id="modal-login" aria-hidden="true">
+    <div class="backdrop" data-admin-close="modal-login"></div>
+    <div class="admin-dialog sm" role="dialog" aria-labelledby="loginTitle">
+      <div class="admin-head">
+        <h2 id="loginTitle">Acceso administrador</h2>
+        <button class="icon-btn" type="button" data-admin-close="modal-login" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="alerta-login"></div>
+      <form id="form-login">
+        <div class="field"><label for="login-email">Email</label><input type="email" id="login-email" required autocomplete="username"></div>
+        <div class="field"><label for="login-password">Contraseña</label><input type="password" id="login-password" required autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Iniciar sesión</button>
+      </form>
     </div>
+  </div>
 
-    <!-- Modal para ver imagen ampliada (lightbox) -->
-    <div class="modal fade" id="modal-luz" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content bg-dark border-0">
-                <div class="modal-header bg-dark text-white border-0">
-                    <h5 class="modal-title">Evidencia <span id="luz-contador" class="badge bg-light text-dark ms-2"></span></h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body text-center bg-dark d-flex align-items-center justify-content-center">
-                    <button type="button" class="luz-nav luz-prev" id="luz-prev" aria-label="Anterior">
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                    </button>
-                    <img id="imagen-luz" src="" alt="Evidencia ampliada">
-                    <button type="button" class="luz-nav luz-next" id="luz-next" aria-label="Siguiente">
-                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                    </button>
-                </div>
-                <div class="modal-footer bg-dark border-0 justify-content-center">
-                    <p id="luz-caption" class="text-white-50 mb-0" style="max-width: 720px;"></p>
-                </div>
-            </div>
+  <div class="admin-modal" id="modal-panel" aria-hidden="true">
+    <div class="backdrop" data-admin-close="modal-panel"></div>
+    <div class="admin-dialog" role="dialog" aria-labelledby="panelTitle">
+      <div class="admin-head">
+        <h2 id="panelTitle">Panel de administración</h2>
+        <div>
+          <button class="btn btn-ghost btn-sm" type="button" onclick="cerrarPanel()">Cerrar</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
         </div>
+      </div>
+      <div id="alerta-panel"></div>
+      <div class="admin-tabs" id="tab-admin">
+        <button class="active" type="button" data-tab="tab-perfil">Perfil</button>
+        <button type="button" data-tab="tab-educacion">Educación</button>
+        <button type="button" data-tab="tab-experiencia">Experiencia</button>
+        <button type="button" data-tab="tab-tecnologias">Tecnologías</button>
+        <button type="button" data-tab="tab-pruebas">Pruebas</button>
+      </div>
+
+      <div class="admin-pane active" id="tab-perfil">
+        <form id="form-usuario">
+          <input type="hidden" id="usuario-id">
+          <div class="admin-grid">
+            <div><label for="usuario-nombre">Nombre</label><input id="usuario-nombre"></div>
+            <div><label for="usuario-apellido">Apellido</label><input id="usuario-apellido"></div>
+            <div><label for="usuario-titulo">Título profesional</label><input id="usuario-titulo"></div>
+            <div><label for="usuario-email">Email</label><input id="usuario-email" type="email"></div>
+            <div><label for="usuario-telefono">Teléfono</label><input id="usuario-telefono"></div>
+            <div><label for="usuario-github">GitHub URL</label><input id="usuario-github"></div>
+            <div class="full"><label for="usuario-linkedin">LinkedIn URL</label><input id="usuario-linkedin"></div>
+            <div class="full"><label for="usuario-acercade">Acerca de mí</label><textarea id="usuario-acercade" rows="3"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-usuario-guardar" style="margin-top:12px">Guardar</button>
+          <button type="button" class="btn btn-ghost btn-sm d-none" onclick="cancelarEdicion('usuario')">Cancelar edición</button>
+        </form>
+        <hr style="border-color:var(--border);margin:18px 0">
+        <div id="listado-usuarios"></div>
+      </div>
+
+      <div class="admin-pane" id="tab-educacion">
+        <form id="form-educacion">
+          <input type="hidden" id="educacion-id">
+          <div class="admin-grid">
+            <div><label for="educacion-institucion">Institución</label><input id="educacion-institucion"></div>
+            <div><label for="educacion-titulo">Título obtenido</label><input id="educacion-titulo"></div>
+            <div><label for="educacion-fechainicio">Fecha inicio</label><input id="educacion-fechainicio" type="date"></div>
+            <div><label for="educacion-fechafin">Fecha fin</label><input id="educacion-fechafin" type="date"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px">Guardar</button>
+          <button type="button" class="btn btn-ghost btn-sm d-none" onclick="cancelarEdicion('educacion')">Cancelar edición</button>
+        </form>
+        <hr style="border-color:var(--border);margin:18px 0">
+        <div id="listado-educaciones"></div>
+      </div>
+
+      <div class="admin-pane" id="tab-experiencia">
+        <form id="form-experiencia">
+          <input type="hidden" id="experiencia-id">
+          <div class="admin-grid">
+            <div><label for="experiencia-lugar">Empresa / Lugar</label><input id="experiencia-lugar"></div>
+            <div><label for="experiencia-cargo">Cargo</label><input id="experiencia-cargo"></div>
+            <div><label for="experiencia-fechainicio">Fecha inicio</label><input id="experiencia-fechainicio" type="date"></div>
+            <div><label for="experiencia-fechafin">Fecha fin</label><input id="experiencia-fechafin" type="date"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px">Guardar</button>
+          <button type="button" class="btn btn-ghost btn-sm d-none" onclick="cancelarEdicion('experiencia')">Cancelar edición</button>
+        </form>
+        <hr style="border-color:var(--border);margin:18px 0">
+        <div id="listado-experiencias"></div>
+      </div>
+
+      <div class="admin-pane" id="tab-tecnologias">
+        <form id="form-tecnologia">
+          <input type="hidden" id="tecnologia-id">
+          <div class="admin-grid">
+            <div><label for="tecnologia-nombre">Tecnología</label><input id="tecnologia-nombre"></div>
+            <div>
+              <label for="tecnologia-nivel">Nivel</label>
+              <select id="tecnologia-nivel">
+                <option value="Basico">Básico</option>
+                <option value="Intermedio">Intermedio</option>
+                <option value="Avanzado">Avanzado</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px">Guardar</button>
+          <button type="button" class="btn btn-ghost btn-sm d-none" onclick="cancelarEdicion('tecnologia')">Cancelar edición</button>
+        </form>
+        <hr style="border-color:var(--border);margin:18px 0">
+        <div id="listado-tecnologias-admin"></div>
+      </div>
+
+      <div class="admin-pane" id="tab-pruebas">
+        <form id="form-prueba">
+          <input type="hidden" id="prueba-id">
+          <div class="admin-grid">
+            <div class="full"><label for="prueba-descripcion">Descripción</label><textarea id="prueba-descripcion" rows="3"></textarea></div>
+            <div><label for="prueba-imagen">Fotos evidencia</label><input id="prueba-imagen" type="file" accept="image/*" multiple></div>
+            <div><label for="prueba-grupo">Grupo (opcional)</label><input id="prueba-grupo" placeholder="ej: pacientes-restore"></div>
+            <div><label for="prueba-usuario">Usuario</label><input id="prueba-usuario"></div>
+            <div><label for="prueba-jwt">JWT usado</label><input id="prueba-jwt"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top:12px">Guardar prueba</button>
+          <button type="button" class="btn btn-ghost btn-sm d-none" onclick="cancelarEdicion('prueba')">Cancelar edición</button>
+        </form>
+        <hr style="border-color:var(--border);margin:18px 0">
+        <div id="listado-pruebas-admin"></div>
+      </div>
     </div>
+  </div>
 
-    <!-- Modal LOGIN -->
-    <div class="modal fade" id="modal-login" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" style="max-width: 360px;">
-            <div class="modal-content">
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title">Acceso Administrador</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div id="alerta-login"></div>
-                    <form id="form-login">
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" id="login-email" class="form-control" required autocomplete="username">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Contraseña</label>
-                            <input type="password" id="login-password" class="form-control" required autocomplete="current-password">
-                        </div>
-                        <button type="submit" class="btn btn-success w-100">Iniciar Sesión</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal PANEL ADMIN -->
-    <div class="modal fade" id="modal-panel" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-xl modal-dialog-scrollable">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title">Panel de Administración</h5>
-                    <div>
-                        <button class="btn btn-sm btn-outline-light me-2" onclick="cerrarPanel()">Cerrar</button>
-                        <button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
-                    </div>
-                </div>
-                <div class="modal-body">
-                    <div id="alerta-panel"></div>
-                    <ul class="nav nav-tabs" id="tab-admin" role="tablist">
-                        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-perfil" type="button">Perfil</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-educacion" type="button">Educación</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-experiencia" type="button">Experiencia</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-tecnologias" type="button">Tecnologías</button></li>
-                        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-pruebas" type="button">Pruebas</button></li>
-                    </ul>
-                    <div class="tab-content pt-4">
-
-                        <!-- TAB PERFIL -->
-                        <div class="tab-pane fade show active" id="tab-perfil">
-                            <div class="card shadow-sm">
-                                <div class="card-body">
-                                    <h6 class="card-title">Agregar / Editar Perfil</h6>
-                                    <form id="form-usuario">
-                                        <input type="hidden" id="usuario-id">
-                                        <div class="row g-3">
-                                            <div class="col-md-6"><label class="form-label">Nombre</label><input id="usuario-nombre" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Apellido</label><input id="usuario-apellido" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Título Profesional</label><input id="usuario-titulo" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Email</label><input id="usuario-email" class="form-control" type="email"></div>
-                                            <div class="col-md-6"><label class="form-label">Teléfono</label><input id="usuario-telefono" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">GitHub URL</label><input id="usuario-github" class="form-control"></div>
-                                            <div class="col-12"><label class="form-label">Acerca de mí</label><textarea id="usuario-acercade" class="form-control" rows="3"></textarea></div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary mt-3" id="btn-usuario-guardar">Guardar</button>
-                                        <button type="button" class="btn btn-secondary mt-3 d-none" onclick="cancelarEdicion('usuario')">Cancelar edición</button>
-                                    </form>
-                                    <hr>
-                                    <h6 class="card-title">Perfiles guardados</h6>
-                                    <div id="listado-usuarios"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB EDUCACION -->
-                        <div class="tab-pane fade" id="tab-educacion">
-                            <div class="card shadow-sm">
-                                <div class="card-body">
-                                    <h6 class="card-title">Agregar / Editar Educación</h6>
-                                    <form id="form-educacion">
-                                        <input type="hidden" id="educacion-id">
-                                        <div class="row g-3">
-                                            <div class="col-md-6"><label class="form-label">Institución</label><input id="educacion-institucion" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Título obtenido</label><input id="educacion-titulo" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Fecha inicio</label><input id="educacion-fechainicio" type="date" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Fecha fin</label><input id="educacion-fechafin" type="date" class="form-control"></div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary mt-3">Guardar</button>
-                                        <button type="button" class="btn btn-secondary mt-3 d-none" onclick="cancelarEdicion('educacion')">Cancelar edición</button>
-                                    </form>
-                                    <hr>
-                                    <h6 class="card-title">Educación guardada</h6>
-                                    <div id="listado-educaciones"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB EXPERIENCIA -->
-                        <div class="tab-pane fade" id="tab-experiencia">
-                            <div class="card shadow-sm">
-                                <div class="card-body">
-                                    <h6 class="card-title">Agregar / Editar Experiencia</h6>
-                                    <form id="form-experiencia">
-                                        <input type="hidden" id="experiencia-id">
-                                        <div class="row g-3">
-                                            <div class="col-md-6"><label class="form-label">Empresa / Lugar</label><input id="experiencia-lugar" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Cargo</label><input id="experiencia-cargo" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Fecha inicio</label><input id="experiencia-fechainicio" type="date" class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Fecha fin</label><input id="experiencia-fechafin" type="date" class="form-control"></div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary mt-3">Guardar</button>
-                                        <button type="button" class="btn btn-secondary mt-3 d-none" onclick="cancelarEdicion('experiencia')">Cancelar edición</button>
-                                    </form>
-                                    <hr>
-                                    <h6 class="card-title">Experiencia guardada</h6>
-                                    <div id="listado-experiencias"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB TECNOLOGIAS -->
-                        <div class="tab-pane fade" id="tab-tecnologias">
-                            <div class="card shadow-sm">
-                                <div class="card-body">
-                                    <h6 class="card-title">Agregar / Editar Tecnología</h6>
-                                    <form id="form-tecnologia">
-                                        <input type="hidden" id="tecnologia-id">
-                                        <div class="row g-3">
-                                            <div class="col-md-6"><label class="form-label">Lenguaje / Tecnología</label><input id="tecnologia-nombre" class="form-control"></div>
-                                            <div class="col-md-6">
-                                                <label class="form-label">Nivel</label>
-                                                <select id="tecnologia-nivel" class="form-select">
-                                                    <option value="Basico">Básico</option>
-                                                    <option value="Intermedio">Intermedio</option>
-                                                    <option value="Avanzado">Avanzado</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary mt-3">Guardar</button>
-                                        <button type="button" class="btn btn-secondary mt-3 d-none" onclick="cancelarEdicion('tecnologia')">Cancelar edición</button>
-                                    </form>
-                                    <hr>
-                                    <h6 class="card-title">Tecnologías guardadas</h6>
-                                    <div id="listado-tecnologias-admin"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB PRUEBAS -->
-                        <div class="tab-pane fade" id="tab-pruebas">
-                            <div class="card shadow-sm">
-                                <div class="card-body">
-                                    <h6 class="card-title">Agregar / Editar Prueba (evidencia Swagger / Postman)</h6>
-                                    <form id="form-prueba">
-                                        <input type="hidden" id="prueba-id">
-                                        <div class="row g-3">
-                                            <div class="col-12"><label class="form-label">Descripción de la prueba</label><textarea id="prueba-descripcion" class="form-control" rows="2"></textarea></div>
-                                            <div class="col-md-6"><label class="form-label">Fotos evidencia <span class="text-muted small">(elige varias si forman una misma)</span></label><input id="prueba-imagen" type="file" accept="image/*" multiple class="form-control"></div>
-                                            <div class="col-md-6"><label class="form-label">Grupo (opcional)</label><input id="prueba-grupo" class="form-control" placeholder="ej: certificado-meta"><div class="form-text">Las fotos con el mismo grupo se muestran juntas.</div></div>
-                                            <div class="col-md-6"><label class="form-label">Usuario</label><input id="prueba-usuario" class="form-control" placeholder="admin@curriculum.com"></div>
-                                            <div class="col-md-6"><label class="form-label">JWT usado</label><input id="prueba-jwt" class="form-control"></div>
-                                        </div>
-                                        <button type="submit" class="btn btn-primary mt-3">Guardar prueba</button>
-                                        <button type="button" class="btn btn-secondary mt-3 d-none" onclick="cancelarEdicion('prueba')">Cancelar edición</button>
-                                    </form>
-                                    <hr>
-                                    <h6 class="card-title">Pruebas guardadas</h6>
-                                    <div id="listado-pruebas-admin"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer class="footer mt-5">
-        <div class="container py-4 text-center">
-            <div class="mb-2">
-                <a id="link-github" href="#" target="_blank" rel="noopener" class="btn-social">GitHub</a>
-                <span class="mx-2 text-white-50">|</span>
-                <a id="link-email" href="#" class="btn-social">Email</a>
-            </div>
-            <div class="text-white-50 small">© <span id="anio"></span> Wilman Jesús Sánchez Benavides · Todos los derechos reservados.</div>
-        </div>
-    </footer>
-
-    <script src="Js/config.js"></script>
-    <script type="module" src="Js/index.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="Js/adminPanel.js"></script>
-
+  <script src="Js/config.js"></script>
+  <script src="Js/index.js"></script>
+  <script src="Js/adminPanel.js"></script>
 </body>
 </html>

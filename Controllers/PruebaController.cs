@@ -1,4 +1,5 @@
 using CurriBackendApi.Data;
+using CurriBackendApi.DTOs;
 using CurriBackendApi.Models;
 using CurriBackendApi.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -28,6 +29,26 @@ namespace CurriBackendApi.Controllers
         [HttpGet]
         [OutputCache(Duration = 120, Tags = new[] { "listas" })]
         public async Task<IActionResult> Get()
+        {
+            var pruebas = await _context.pruebas
+                .AsNoTracking()
+                .OrderByDescending(p => p.CreatedAt)
+                .Select(p => new PruebaPublicDto
+                {
+                    Id = p.Id,
+                    Descripcion = p.Descripcion,
+                    ImagenUrl = p.ImagenUrl,
+                    Grupo = p.Grupo,
+                    CreatedAt = p.CreatedAt
+                })
+                .ToListAsync();
+
+            return Ok(pruebas);
+        }
+
+        [HttpGet("admin")]
+        [Authorize]
+        public async Task<IActionResult> GetAdmin()
         {
             return Ok(await _context.pruebas.AsNoTracking().OrderByDescending(p => p.CreatedAt).ToListAsync());
         }

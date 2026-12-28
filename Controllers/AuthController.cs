@@ -8,6 +8,7 @@ using System.Security.Claims;
 using System.Text;
 using BCrypt.Net;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace CurriBackendApi.Controllers
 {
@@ -25,6 +26,7 @@ namespace CurriBackendApi.Controllers
         }
 
         [HttpPost("login")]
+        [EnableRateLimiting("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Password))
@@ -71,6 +73,7 @@ namespace CurriBackendApi.Controllers
             return Ok(new { valido = true, email });
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto dto)
         {
@@ -117,7 +120,12 @@ namespace CurriBackendApi.Controllers
 
         private string GenerateJwtToken(AdminUser user)
         {
-            var jwtKey = _configuration["Jwt:Key"] ?? "CurriBackendApi_SuperSecretKey_2026_LongEnoughForHS256!";
+            var jwtKey = _configuration["Jwt:Key"];
+            if (string.IsNullOrWhiteSpace(jwtKey))
+            {
+                throw new InvalidOperationException("Falta Jwt:Key. Configura la variable de entorno Jwt__Key.");
+            }
+
             var jwtIssuer = _configuration["Jwt:Issuer"] ?? "CurriBackendApi";
             var jwtAudience = _configuration["Jwt:Audience"] ?? "CurriBackendApiUsers";
 

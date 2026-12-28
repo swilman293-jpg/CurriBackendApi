@@ -1,0 +1,330 @@
+{
+  "capturedAt": "2026-12-28T15:08:21Z",
+  "source": "https://curribackendapi-1.onrender.com",
+  "note": "Exact live JSON bodies from each public GET endpoint called by wwwroot/Js/index.js loadAll(); keys are endpoint paths.",
+  "counts": {
+    "/api/Usu": 1,
+    "/api/Educacion": 1,
+    "/api/Experiencia": 2,
+    "/api/Habilidades": 9,
+    "/api/Prueba": 31
+  },
+  "endpoints": {
+    "/api/Usu": [
+      {
+        "iD_Usuario": 2,
+        "nombre": "Wilman Jesus",
+        "apellido": "Sánchez Benavides",
+        "tituloProfesional": "Desarrollador de Software",
+        "acercaDe": "",
+        "email": "",
+        "telefono": "0997806918",
+        "linkedinUrl": "",
+        "githubUrl": ""
+      }
+    ],
+    "/api/Educacion": [
+      {
+        "id_Edu": 1,
+        "iD_Usuario": 1,
+        "institución": "Universidad Agraria del Ecuador",
+        "titulo_Obtenido": "ING. SISTEMA",
+        "fecha_Inicio": "2019-03-06T00:00:00",
+        "fecha_Fin": "2026-05-15T00:00:00"
+      }
+    ],
+    "/api/Experiencia": [
+      {
+        "id_Expe": 1,
+        "iD_Usuario": 1,
+        "experiencia": "Backend ASP.NET Core Web API con .NET 8.",
+        "cargo": "Freelancer",
+        "fechaIni": "2026-06-02T00:00:00",
+        "fechaFin": "2026-09-04T00:00:00"
+      },
+      {
+        "id_Expe": 2,
+        "iD_Usuario": 1,
+        "experiencia": "Responsable del desarrollo y aseguramiento del backend del sistema de Caja de Ahorro, incluyendo API .NET 8, PostgreSQL, operaciones financieras transaccionales, COMMIT/ROLLBACK, concurrencia, reversos, auditoría, JWT/autorización, seguridad de base de datos y contenerización con Docker.",
+        "cargo": "Freelancer",
+        "fechaIni": "2026-05-30T00:00:00",
+        "fechaFin": "2026-09-06T00:00:00"
+      }
+    ],
+    "/api/Habilidades": [
+      {
+        "id_tecnologia": 1,
+        "iD_Usuario": 1,
+        "nombre": "PHP",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 2,
+        "iD_Usuario": 1,
+        "nombre": "Python",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 3,
+        "iD_Usuario": 1,
+        "nombre": "C#",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 4,
+        "iD_Usuario": 1,
+        "nombre": "Swagger",
+        "nivel": "Avanzado"
+      },
+      {
+        "id_tecnologia": 5,
+        "iD_Usuario": 1,
+        "nombre": "Postman",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 6,
+        "iD_Usuario": 1,
+        "nombre": "HTML 5",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 7,
+        "iD_Usuario": 1,
+        "nombre": "ASP.NET",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 8,
+        "iD_Usuario": 1,
+        "nombre": "Java",
+        "nivel": "Intermedio"
+      },
+      {
+        "id_tecnologia": 9,
+        "iD_Usuario": 1,
+        "nombre": "TypeScript",
+        "nivel": "Intermedio"
+      }
+    ],
+    "/api/Prueba": [
+      {
+        "id": 39,
+        "descripcion": "Aplicación móvil Android para socios (APK)\nApp Android para socios: inicio de sesión, pantalla de inicio con saldo disponible, acciones rápidas, cuentas, comprobantes, movimientos, transferencias y créditos.\nIncluye activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter, Dart, Dio, go_router, almacenamiento seguro y generación de comprobantes en PDF.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436656/pruebas/apk-inicio_zwuhsd.png",
+        "grupo": "app-movil-socio-apk",
+        "createdAt": "2026-12-28T05:44:17.000227Z"
+      },
+      {
+        "id": 38,
+        "descripcion": "Aplicación móvil Android para socios (APK)\nApp Android para socios: inicio de sesión, pantalla de inicio con saldo disponible, acciones rápidas, cuentas, comprobantes, movimientos, transferencias y créditos.\nIncluye activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter, Dart, Dio, go_router, almacenamiento seguro y generación de comprobantes en PDF.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436655/pruebas/apk-login_syjfei.png",
+        "grupo": "app-movil-socio-apk",
+        "createdAt": "2026-12-28T05:44:15.743183Z"
+      },
+      {
+        "id": 37,
+        "descripcion": "Portal web del socio 4204\nAplicación web para socios: consulta de saldo y cuentas, envío de comprobantes de transferencia, movimientos, perfil y créditos.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña, con vista adaptable a móvil.\nDesarrollado con Flutter Web, Dart, Dio, go_router y Provider.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436653/pruebas/42-socio-web-comprobantes_mrbdwz.png",
+        "grupo": "portal-socio-web-4204",
+        "createdAt": "2026-12-28T05:44:13.893213Z"
+      },
+      {
+        "id": 36,
+        "descripcion": "Portal web del socio 4204\nAplicación web para socios: consulta de saldo y cuentas, envío de comprobantes de transferencia, movimientos, perfil y créditos.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña, con vista adaptable a móvil.\nDesarrollado con Flutter Web, Dart, Dio, go_router y Provider.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436652/pruebas/41-socio-web-cuentas_o5mq4m.png",
+        "grupo": "portal-socio-web-4204",
+        "createdAt": "2026-12-28T05:44:13.141675Z"
+      },
+      {
+        "id": 35,
+        "descripcion": "Portal web del socio 4204\nAplicación web para socios: consulta de saldo y cuentas, envío de comprobantes de transferencia, movimientos, perfil y créditos.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña, con vista adaptable a móvil.\nDesarrollado con Flutter Web, Dart, Dio, go_router y Provider.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436651/pruebas/20-socio-web-login_mjbbp2.png",
+        "grupo": "portal-socio-web-4204",
+        "createdAt": "2026-12-28T05:44:12.512915Z"
+      },
+      {
+        "id": 34,
+        "descripcion": "Portal web del cajero 4202\nAplicación web para cajeros: inicio de sesión con usuario y contraseña, código operativo posterior al ingreso, registro de depósitos y consulta del historial.\nDesarrollado con Flutter Web, Dart, Dio, go_router y Provider.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436650/pruebas/10-cajero-login_yohxp1.png",
+        "grupo": "portal-cajero-4202",
+        "createdAt": "2026-12-28T05:44:11.370517Z"
+      },
+      {
+        "id": 33,
+        "descripcion": "Portal administrativo web 4200\nPanel web para administradores con indicadores de socios y cajeros, gestión de módulos, movimientos, auditoría y monitoreo de servicios.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter Web, Dart, Dio y navegación por rutas protegidas según el rol.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436649/pruebas/56-4200-admin-monitoreo_rt1rlt.png",
+        "grupo": "portal-core-4200",
+        "createdAt": "2026-12-28T05:44:10.161153Z"
+      },
+      {
+        "id": 32,
+        "descripcion": "Portal administrativo web 4200\nPanel web para administradores con indicadores de socios y cajeros, gestión de módulos, movimientos, auditoría y monitoreo de servicios.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter Web, Dart, Dio y navegación por rutas protegidas según el rol.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436649/pruebas/50b-4200-admin-inicio-abajo_cuvm6t.png",
+        "grupo": "portal-core-4200",
+        "createdAt": "2026-12-28T05:44:09.366967Z"
+      },
+      {
+        "id": 31,
+        "descripcion": "Portal administrativo web 4200\nPanel web para administradores con indicadores de socios y cajeros, gestión de módulos, movimientos, auditoría y monitoreo de servicios.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter Web, Dart, Dio y navegación por rutas protegidas según el rol.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436648/pruebas/31-4200-activacion_bubs1w.png",
+        "grupo": "portal-core-4200",
+        "createdAt": "2026-12-28T05:44:08.626151Z"
+      },
+      {
+        "id": 30,
+        "descripcion": "Portal administrativo web 4200\nPanel web para administradores con indicadores de socios y cajeros, gestión de módulos, movimientos, auditoría y monitoreo de servicios.\nIncluye inicio de sesión, activación de cuenta y recuperación de contraseña.\nDesarrollado con Flutter Web, Dart, Dio y navegación por rutas protegidas según el rol.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1798436645/pruebas/30-4200-login_kdajfz.png",
+        "grupo": "portal-core-4200",
+        "createdAt": "2026-12-28T05:44:06.865262Z"
+      },
+      {
+        "id": 29,
+        "descripcion": "Restauración de Registro (PATCH / Status 200 OK)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/{id}/restore\r\nDescripción de la Funcionalidad: Validación del método HTTP PATCH para la reversión de borrados lógicos, permitiendo la reactivación y restauración exitosa de un registro de paciente previamente eliminado en el sistema.\r\nParámetros de Entrada\r\nid: 28 - Identificador único del recurso (paciente) a restaurar.\r\ntenantId: 1 - Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742658/pruebas/WhatsApp_Image_2026-09-06_at_19.56.20_knbrcg.jpg",
+        "grupo": "grupo-1788742654724",
+        "createdAt": "2026-09-07T00:57:39.232675Z"
+      },
+      {
+        "id": 28,
+        "descripcion": "Restauración de Registro (PATCH / Status 200 OK)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/{id}/restore\r\nDescripción de la Funcionalidad: Validación del método HTTP PATCH para la reversión de borrados lógicos, permitiendo la reactivación y restauración exitosa de un registro de paciente previamente eliminado en el sistema.\r\nParámetros de Entrada\r\nid: 28 — Identificador único del recurso (paciente) a restaurar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742657/pruebas/WhatsApp_Image_2026-09-06_at_19.56.20_1_hbalfh.jpg",
+        "grupo": "grupo-1788742654724",
+        "createdAt": "2026-09-07T00:57:38.103462Z"
+      },
+      {
+        "id": 27,
+        "descripcion": "Eliminación de Registro (DELETE / Status 200 OK)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: DELETE /api/Patient/{id}\r\nDescripción de la Funcionalidad: Validación del método HTTP DELETE para la baja o eliminación lógica/física de un registro de paciente en el sistema mediante su identificador único.\r\nParámetros de Entrada\r\nid: 28 — Identificador único del recurso (paciente) a eliminar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742484/pruebas/WhatsApp_Image_2026-09-06_at_19.53.29_zx0gjl.jpg",
+        "grupo": "grupo-1788742478187",
+        "createdAt": "2026-09-07T00:54:44.904127Z"
+      },
+      {
+        "id": 26,
+        "descripcion": "Eliminación de Registro (DELETE / Status 200 OK)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: DELETE /api/Patient/{id}\r\nDescripción de la Funcionalidad: Validación del método HTTP DELETE para la baja o eliminación lógica/física de un registro de paciente en el sistema mediante su identificador único.\r\nParámetros de Entrada\r\nid: 28 — Identificador único del recurso (paciente) a eliminar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742483/pruebas/WhatsApp_Image_2026-09-06_at_19.53.29_1_bayu0n.jpg",
+        "grupo": "grupo-1788742478187",
+        "createdAt": "2026-09-07T00:54:43.885411Z"
+      },
+      {
+        "id": 25,
+        "descripcion": "Actualización Parcial Exitosa (PATCH / Status 200 OK)\r\nProyecto / Módulo: Sistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Validación del método HTTP PATCH tras corregir el conflicto de correo electrónico, ejecutando con éxito la actualización parcial y persistencia de los datos modificados del paciente en el servidor.\r\nParámetros de Entrada\r\ndni: 0952361301 — Identificador del paciente a actualizar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742319/pruebas/WhatsApp_Image_2026-09-06_at_19.50.45_jhm9j1.jpg",
+        "grupo": "grupo-1788742316436",
+        "createdAt": "2026-09-07T00:52:00.148845Z"
+      },
+      {
+        "id": 24,
+        "descripcion": "Actualización Parcial Exitosa (PATCH / Status 200 OK)\r\nProyecto / Módulo: Sistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Validación del método HTTP PATCH tras corregir el conflicto de correo electrónico, ejecutando con éxito la actualización parcial y persistencia de los datos modificados del paciente en el servidor.\r\nParámetros de Entrada\r\ndni: 0952361301 — Identificador del paciente a actualizar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742318/pruebas/WhatsApp_Image_2026-09-06_at_19.50.45_1_d9pob2.jpg",
+        "grupo": "grupo-1788742316436",
+        "createdAt": "2026-09-07T00:51:59.23154Z"
+      },
+      {
+        "id": 23,
+        "descripcion": "Actualización Parcial (PATCH) y Validación de Conflicto (Status 409)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Verificación del método PATCH para la actualización parcial de un registro de paciente y la prueba de validación de reglas de negocio ante duplicidad de datos únicos (correo electrónico).\r\nParámetros de Entrada\r\ndni: 0952361301 — Identificador del paciente a actualizar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742147/pruebas/WhatsApp_Image_2026-09-06_at_19.47.20_zpvtnv.jpg",
+        "grupo": "grupo-1788742144235",
+        "createdAt": "2026-09-07T00:49:07.52902Z"
+      },
+      {
+        "id": 22,
+        "descripcion": "Actualización Parcial (PATCH) y Validación de Conflicto (Status 409)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: PATCH /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Verificación del método PATCH para la actualización parcial de un registro de paciente y la prueba de validación de reglas de negocio ante duplicidad de datos únicos (correo electrónico).\r\nParámetros de Entrada\r\ndni: 0952361301 — Identificador del paciente a actualizar.\r\ntenantId: 1 — Aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788742146/pruebas/WhatsApp_Image_2026-09-06_at_19.47.20_1_znvhlp.jpg",
+        "grupo": "grupo-1788742144235",
+        "createdAt": "2026-09-07T00:49:06.54697Z"
+      },
+      {
+        "id": 21,
+        "descripcion": "Manejo de Excepción 404 (Paciente No Encontrado) en API REST (.NET)\r\nProyecto / Módulo: Sistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: GET /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Validación del comportamiento del servicio ante la consulta de un DNI inexistente dentro del sistema, comprobando la correcta gestión de errores y códigos de estado HTTP.\r\nParámetros de Entrada:\r\ndni: 0952361306 — Número de identificación consultado que no se encuentra registrado.\r\ntenantId: 1 — Filtro de aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741720/pruebas/WhatsApp_Image_2026-09-06_at_19.39.37_ij2xn5.jpg",
+        "grupo": "grupo-1788741717139",
+        "createdAt": "2026-09-07T00:42:01.004268Z"
+      },
+      {
+        "id": 20,
+        "descripcion": "Manejo de Excepción 404 (Paciente No Encontrado) en API REST (.NET)\r\nProyecto / Módulo: Sistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: GET /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Validación del comportamiento del servicio ante la consulta de un DNI inexistente dentro del sistema, comprobando la correcta gestión de errores y códigos de estado HTTP.\r\nParámetros de Entrada:\r\ndni: 0952361306 — Número de identificación consultado que no se encuentra registrado.\r\ntenantId: 1 — Filtro de aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741719/pruebas/WhatsApp_Image_2026-09-06_at_19.39.37_1_hc14qm.jpg",
+        "grupo": "grupo-1788741717139",
+        "createdAt": "2026-09-07T00:41:59.729502Z"
+      },
+      {
+        "id": 19,
+        "descripcion": "Búsqueda de Paciente por DNI (API REST .NET)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: GET /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Servicio web RESTful diseñado para la búsqueda individual y precisa de un registro clínico utilizando el número de cédula o DNI como parámetro en la ruta, aplicando aislamiento multi-tenant.\r\nParámetros de Entrada\r\ndni: 0952361301 — Número de identificación único del paciente a consultar.\r\ntenantId: 1 — Filtro de aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741447/pruebas/WhatsApp_Image_2026-09-06_at_19.34.53_dpic1p.jpg",
+        "grupo": "grupo-1788741442299",
+        "createdAt": "2026-09-07T00:37:28.131474Z"
+      },
+      {
+        "id": 18,
+        "descripcion": "Búsqueda de Paciente por DNI (API REST .NET)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: GET /api/Patient/dni/{dni}\r\nDescripción de la Funcionalidad: Servicio web RESTful diseñado para la búsqueda individual y precisa de un registro clínico utilizando el número de cédula o DNI como parámetro en la ruta (path parameter), aplicando aislamiento multi-tenant.\r\nParámetros de Entrada\r\ndni: 0952361301 — Número de identificación único del paciente a consultar.\r\ntenantId: 1 — Filtro de aislamiento multi-tenant.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741445/pruebas/WhatsApp_Image_2026-09-06_at_19.34.53_1_tyeajz.jpg",
+        "grupo": "grupo-1788741442299",
+        "createdAt": "2026-09-07T00:37:27.023877Z"
+      },
+      {
+        "id": 17,
+        "descripcion": "Desarrollo e Integración de API REST (.NET Backend)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\n\r\nEndpoint Evaluado: GET /api/Patient/paginated\r\nDescripción de la Funcionalidad: Implementación de un servicio web RESTful para la consulta y paginación de registros médicos de pacientes con soporte multi-tenant (tenantId).\r\n\r\nParámetros de Entrada (Query Parameters)\r\ntenantId (int32): 1 — Aislamiento lógico de datos por inquilino.\r\nPage (int32): 1 — Índice de la página solicitada.\r\nPagesize (int32): 10 — Límite de registros devueltos por bloque.\r\nSeguridad y Autenticación.\r\nMecanismo basado en JSON Web Tokens (JWT) mediante cabecera HTTP estándar (Authorization: Bearer <TOKEN>), garantizando el control de acceso y autorización segura en el API Gateway.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741173/pruebas/WhatsApp_Image_2026-09-06_at_19.26.32_lsvtnm.jpg",
+        "grupo": "grupo-1788741168441",
+        "createdAt": "2026-09-07T00:32:54.045274Z"
+      },
+      {
+        "id": 16,
+        "descripcion": "Desarrollo e Integración de API REST (.NET Backend)\r\nSistema de Gestión de Pacientes (ClinicFlow ERP)\r\nEndpoint Evaluado: GET /api/Patient/paginated\r\nDescripción de la Funcionalidad: Implementación de un servicio web RESTful para la consulta y paginación de registros médicos de pacientes con soporte multi-tenant (tenantId).\r\nParámetros de Entrada\r\ntenantId 1 — Aislamiento lógico de datos por inquilino.\r\nPage: 1 — Índice de la página solicitada.\r\nPagesize: 10 — Límite de registros devueltos por bloque.\r\nSeguridad y Autenticación.\r\nMecanismo basado en JSON Web Tokens (JWT) mediante cabecera HTTP estándar (Authorization: Bearer <TOKEN>), garantizando el control de acceso y autorización segura en el API Gateway.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788741171/pruebas/WhatsApp_Image_2026-09-06_at_19.27.16_bqvcdi.jpg",
+        "grupo": "grupo-1788741168441",
+        "createdAt": "2026-09-07T00:32:52.632305Z"
+      },
+      {
+        "id": 15,
+        "descripcion": "Las imágenes muestran pruebas exitosas en la interfaz de Swagger para consumir una API REST segura (GET /api/Patient?tenantId=1).\r\nSeguridad: Se valida el acceso usando un Token JWT (Bearer Token) en las cabeceras HTTP.\r\nMultitenancy: Se filtran los datos enviando el parámetro tenantId=1.\r\nRespuesta: La API devuelve un código 200 OK con una lista de pacientes en formato JSON con todos sus datos personales y clínicos.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585994/pruebas/WhatsApp_Image_2026-09-04_at_23.02.03_a2cscn.jpg",
+        "grupo": "grupo-1788585990062",
+        "createdAt": "2026-09-05T05:26:34.351365Z"
+      },
+      {
+        "id": 14,
+        "descripcion": "Estas imágenes muestran pruebas exitosas en la interfaz de Swagger para consumir una API REST segura (GET /api/Patient?tenantId=1).\r\nSeguridad: Se valida el acceso usando un Token JWT (Bearer Token) en las cabeceras HTTP.\r\nMultitenancy: Se filtran los datos enviando el parámetro tenantId=1.\r\nRespuesta: La API devuelve un código 200 OK con una lista de pacientes en formato JSON con todos sus datos personales y clínicos.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585993/pruebas/WhatsApp_Image_2026-09-04_at_23.34.49_cw45xp.jpg",
+        "grupo": "grupo-1788585990062",
+        "createdAt": "2026-09-05T05:26:33.461415Z"
+      },
+      {
+        "id": 13,
+        "descripcion": "Estas imágenes muestran pruebas exitosas en la interfaz de Swagger para consumir una API REST segura (GET /api/Patient?tenantId=1).\r\nSeguridad: Se valida el acceso usando un Token JWT (Bearer Token) en las cabeceras HTTP.\r\nMultitenancy: Se filtran los datos enviando el parámetro tenantId=1.\r\nRespuesta: La API devuelve un código 200 OK con una lista de pacientes en formato JSON con todos sus datos personales y clínicos.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585991/pruebas/WhatsApp_Image_2026-09-04_at_23.35.31_fxedvc.jpg",
+        "grupo": "grupo-1788585990062",
+        "createdAt": "2026-09-05T05:26:32.223188Z"
+      },
+      {
+        "id": 12,
+        "descripcion": "La ejecución del método de autenticación con el parámetro tenantId=1 y las credenciales proporcionadas devolvió un código HTTP 401. Esto indica que la petición llegó correctamente al servidor, pero fue rechazada debido a que las credenciales son incorrectas o el usuario se encuentra inactivo en el sistema.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585571/pruebas/WhatsApp_Image_2026-09-04_at_22.57.02_uwkohd.jpg",
+        "grupo": "grupo-1788585570246",
+        "createdAt": "2026-09-05T05:19:32.304838Z"
+      },
+      {
+        "id": 11,
+        "descripcion": "La ejecución del método de autenticación con el parámetro tenantId=1 y las credenciales proporcionadas devolvió un código HTTP 401. Esto indica que la petición llegó correctamente al servidor, pero fue rechazada debido a que las credenciales son incorrectas o el usuario se encuentra inactivo en el sistema.",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585570/pruebas/WhatsApp_Image_2026-09-04_at_22.57.22_r36bfh.jpg",
+        "grupo": "grupo-1788585570246",
+        "createdAt": "2026-09-05T05:19:31.345825Z"
+      },
+      {
+        "id": 10,
+        "descripcion": "Pruebas en el Swagger de Credenciales para obtener el JWT con su usuario y contraseña",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585465/pruebas/WhatsApp_Image_2026-09-04_at_13.18.01_gzaynd.jpg",
+        "grupo": "grupo-1788585464097",
+        "createdAt": "2026-09-05T05:17:46.224845Z"
+      },
+      {
+        "id": 9,
+        "descripcion": "Pruebas en el Swagger de Credenciales para obtener el JWT con su usuario y contraseña",
+        "imagenUrl": "https://res.cloudinary.com/sesyly7l/image/upload/v1788585464/pruebas/WhatsApp_Image_2026-09-04_at_13.20.51_q8kj4l.jpg",
+        "grupo": "grupo-1788585464097",
+        "createdAt": "2026-09-05T05:17:45.398004Z"
+      }
+    ]
+  }
+}

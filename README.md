@@ -60,6 +60,8 @@ La API y el sitio quedan en `http://localhost:5179`. Swagger está disponible en
 
 El panel de administración no aparece en la barra pública. Ábrelo con el punto discreto del pie de página o con `/#admin`.
 
+En Firebase Hosting el sitio pinta de inmediato el snapshot estático `wwwroot/data/portfolio-snapshot.json` (y la caché `localStorage` `ws-portfolio-cache-v1` si existe). Después consulta en segundo plano `/api/Usu`, `/api/Educacion`, `/api/Experiencia`, `/api/Habilidades` y `/api/Prueba` en Render y actualiza la vista solo si los datos cambiaron. Si la API está dormida o falla, se mantiene el snapshot ya renderizado.
+
 `POST /api/Auth/register` exige un JWT de administrador. El login tiene límite de intentos.
 
 ## Endpoints públicos
